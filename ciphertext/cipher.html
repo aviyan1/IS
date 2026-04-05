@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caesar Cipher</title>
+</head>
+<body>
+
+    <h1>Caesar Cipher</h1>
+
+    <h3>Choose one:</h3>
+    <input type="radio" name="mode" value="encrypt" checked> Encrypt
+    <input type="radio" name="mode" value="decrypt"> Decrypt
+
+    <br><br>
+
+    <h3>Enter Text</h3>
+    <input type="text" id="textInput">
+
+    <br><br>
+
+    <label>Shift value:</label>
+    <input type="number" id="shiftInput" value="3">
+
+    <br><br>
+
+    <button onclick="processText()">Submit</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+
+    <script>
+        function caesarCipher(str, shift, mode) {
+            let result = "";
+
+            if (mode === "decrypt") {
+                shift = -shift;
+            }
+
+            for (let i = 0; i < str.length; i++) {
+                let char = str[i];
+
+                if (char.match(/[a-z]/i)) {
+                    let code = str.charCodeAt(i);
+
+                    if (code >= 65 && code <= 90) {
+                        char = String.fromCharCode(((code - 65 + shift + 26) % 26) + 65);
+                    } else if (code >= 97 && code <= 122) {
+                        char = String.fromCharCode(((code - 97 + shift + 26) % 26) + 97);
+                    }
+                }
+
+                result += char;
+            }
+
+            return result;
+        }
+
+        function processText() {
+            let text = document.getElementById("textInput").value;
+            let shift = parseInt(document.getElementById("shiftInput").value);
+            let mode = document.querySelector('input[name="mode"]:checked').value;
+
+            let output = caesarCipher(text, shift, mode);
+            document.getElementById("result").innerText = output;
+        }
+    </script>
+
+</body>
+</html>
